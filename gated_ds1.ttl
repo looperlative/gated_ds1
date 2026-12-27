@@ -26,6 +26,8 @@
 
     doap:name "Looperlative Gated DS1" ;
     doap:license <http://usefulinc.com/doap/licenses/gpl> ;
+    lv2:minorVersion 2 ;
+    lv2:microVersion 0 ;
     doap:developer [
         foaf:name "Dave Mollen" ;
         foaf:homepage <https://github.com/davemollen/dm-DS1> ;
