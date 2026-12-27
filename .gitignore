@@ -1,0 +1,7 @@
+# Build products
+*.o
+*.so
+gated_ds1.lv2/
+build-mod/
+build-test/
+*.tar.gz
