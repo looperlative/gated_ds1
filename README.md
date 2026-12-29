@@ -23,7 +23,7 @@ the same tail is digital silence, and the note itself is unchanged.
 ## Where the code comes from
 
 Forked from dm-DS1 at commit `6b778b75` (23 Mar 2026), the same pin
-`LoopPad_Jack2/plugins/plugins.list` builds. The circuit model in `ds1/` is
+`LoopPad_Unified/plugins/plugins.list` builds. The circuit model in `ds1/` is
 upstream's, unchanged apart from added copyright notices; the additions are:
 
 - `ds1/src/noise_gate.rs`, identical to `gated_muff/big_muff/src/noise_gate.rs`.
@@ -33,7 +33,7 @@ upstream's, unchanged apart from added copyright notices; the additions are:
 - two extra control ports in `lv2/src/lib.rs`, and the new URI
 
 ```sh
-git diff --no-index ~/Sources/LoopPad_Jack2/plugins/build/src/dm-DS1/ds1 ds1
+git diff --no-index ~/Sources/LoopPad_Unified/plugins/build/src/dm-DS1/ds1 ds1
 ```
 
 Upstream's `tone::bilinear_transform` test fails on the pinned commit as
@@ -69,11 +69,11 @@ distortion removes the amplified input noise and the noise the gain stages add.
 ## Building
 
 Both builds need nightly Rust (the DSP uses `portable_simd`). They borrow the
-toolchain that `~/Sources/LoopPad_Jack2/plugins/build-plugins.sh` bootstraps
+toolchain that `~/Sources/LoopPad_Unified/plugins/build-plugins.sh` bootstraps
 into `plugins/build/rust`, and its cargo registry already holds every
 dependency, so cargo runs `--offline --locked`. If that directory is missing,
 run `plugins/build-plugins.sh dm-DS1` once. Set `LOOPPAD_ROOT` if the tree is
-not at `~/Sources/LoopPad_Jack2`.
+not at `~/Sources/LoopPad_Unified`.
 
 ```sh
 make test      # noise-gate unit tests, plus upstream's (one skipped, see Makefile)
